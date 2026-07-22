@@ -80,7 +80,4 @@ This uses the classical Iris dataset (Fisher) and standard Python ML libraries
 
 ---
 
-If you want, I can:
-- Add a polished Jupyter notebook for the README that embeds the key plots, or
-- Create a short PDF report summarizing results and methodology.
 

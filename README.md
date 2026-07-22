@@ -3,8 +3,7 @@
 Professional implementation of a supervised classifier that predicts Iris species
 (`Iris-setosa`, `Iris-versicolor`, `Iris-virginica`) from sepal and petal
 measurements. The repository contains a production-ready training script,
-evaluation, and visualization outputs suitable for internship or portfolio
-submission.
+evaluation, and visualization outputs
 
 **Highlights**
 - Clean, single-file training script: `train.py` (data loading, EDA, model compare,

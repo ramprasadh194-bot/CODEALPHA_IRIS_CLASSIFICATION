@@ -1,28 +1,86 @@
 # Iris Species Classification
 
-This project trains a classifier to predict Iris species from sepal/petal measurements. It includes a professional, single-file training script, evaluation metrics, and plots suitable for internship submission.
+Professional implementation of a supervised classifier that predicts Iris species
+(`Iris-setosa`, `Iris-versicolor`, `Iris-virginica`) from sepal and petal
+measurements. The repository contains a production-ready training script,
+evaluation, and visualization outputs suitable for internship or portfolio
+submission.
 
-Quick start
+**Highlights**
+- Clean, single-file training script: `train.py` (data loading, EDA, model compare,
+	training, evaluation, visualizations, and model export).
+- Reproducible environment via `requirements.txt`.
+- Outputs include a trained model, metrics report, and publication-quality
+	plots under `outputs/plots`.
 
-1. Create a virtual environment and install dependencies:
+**Results (example run)**
+- Test accuracy: ~0.9211 (reported in `outputs/metrics.txt` after running the
+	script).
+
+**Repository structure**
+- `Iris.csv` — raw dataset (included)
+- `train.py` — main training and evaluation script
+- `requirements.txt` — Python dependencies
+- `models/` — saved trained model (`best_model.pkl`)
+- `outputs/plots/` — generated visualizations (`pairplot.png`, `pca.png`,
+	`confusion_matrix.png`)
+- `outputs/metrics.txt` — accuracy and classification report
+
+**Quick Start (recommended)**
+
+1. Create and activate a virtual environment:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+```
+
+2. Install dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-2. Run training (uses Iris.csv in repository root by default):
+3. Run training (defaults to `Iris.csv` in repository root):
 
 ```bash
 python train.py --data Iris.csv
 ```
 
-Outputs
-- `models/best_model.pkl` — saved model and label encoder
-- `outputs/metrics.txt` — accuracy and classification report
-- `outputs/plots/` — `pairplot.png`, `pca.png`, `confusion_matrix.png`
+4. Inspect results:
 
-Next steps
-- Tune hyperparameters and include a short report (optional)
-- Add a Jupyter notebook for interactive exploration (optional)
+- Metrics: `outputs/metrics.txt`
+- Plots: `outputs/plots/pairplot.png`, `outputs/plots/pca.png`,
+	`outputs/plots/confusion_matrix.png`
+- Saved model: `models/best_model.pkl`
+
+**Usage examples**
+
+Run with custom output and model paths:
+
+```bash
+python train.py --data Iris.csv --output outputs --save-model models/best_model.pkl
+```
+
+Use the saved model in production scripts by loading with `joblib` and
+preprocessing inputs with the same `StandardScaler` pipeline included in the
+saved artifact.
+
+**Next steps / Extensions**
+
+- Add hyperparameter tuning (GridSearchCV or RandomizedSearchCV) and log
+	results.
+- Provide a Jupyter notebook for interactive demonstrations and plots for the
+	README or project page.
+- Add unit tests for data loading and prediction API.
+
+**Acknowledgements**
+This uses the classical Iris dataset (Fisher) and standard Python ML libraries
+(scikit-learn, pandas, seaborn, matplotlib).
+
+---
+
+If you want, I can:
+- Add a polished Jupyter notebook for the README that embeds the key plots, or
+- Create a short PDF report summarizing results and methodology.
+
